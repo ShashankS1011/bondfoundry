@@ -43,9 +43,7 @@ class DependencyAuditTests(unittest.TestCase):
     def test_unresolved_npm_advisory_fails_closed(self) -> None:
         report = {
             "metadata": {"vulnerabilities": {"high": 1, "critical": 0}},
-            "vulnerabilities": {
-                "example": {"severity": "high", "via": ["missing-package"]}
-            },
+            "vulnerabilities": {"example": {"severity": "high", "via": ["missing-package"]}},
         }
         self.assertEqual(
             unapproved_npm_findings(report, set()),
@@ -58,9 +56,7 @@ class DependencyAuditTests(unittest.TestCase):
     def test_npm_audit_still_runs_when_python_audit_fails(
         self, allowlist_path, _python_audit, npm_audit
     ) -> None:
-        allowlist_path.read_text.return_value = (
-            '{"schema_version": 1, "python": [], "npm": []}'
-        )
+        allowlist_path.read_text.return_value = '{"schema_version": 1, "python": [], "npm": []}'
         self.assertEqual(main(), 1)
         npm_audit.assert_called_once_with(set())
 
