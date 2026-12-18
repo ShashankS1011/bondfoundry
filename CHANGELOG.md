@@ -5,7 +5,7 @@ Notable changes to BondFoundry. The format follows
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-17
+## [0.3.0]
 
 ### Added
 
